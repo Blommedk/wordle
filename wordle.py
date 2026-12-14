@@ -1,6 +1,6 @@
 import random as rand
 
-with open("/Users/cdgn/wordle/ordbog", encoding="utf-8") as file:
+with open("ordbog", encoding="utf-8") as file:
     linjer = file.read().splitlines()
 
 def vurder(guess):
