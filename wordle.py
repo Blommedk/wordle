@@ -1,8 +1,5 @@
 import random as rand
 
-with open("ordbog", encoding="utf-8") as file:
-    linjer = file.read().splitlines()
-
 def vurder(guess):
     global ans
     resultat = ["⬛"] * len(ans)
@@ -22,19 +19,27 @@ def vurder(guess):
 
     return "".join(resultat)
 
-ans = rand.choice(linjer)
 
+print("\n W O R D L E")
+while True:
+    lang = input("please enter your prefered language, supported languages are:\nDanish [da]\nEnglish [en]\n: ").lower()
+    if lang in ["da","en"]:
+        break
+
+with open("ordbog_"+lang, encoding="utf-8") as file:
+    linjer = file.read().splitlines()
+
+ans = rand.choice(linjer)
 ans_list = list(ans)
 guess_no = 1
 max_guesses = 6
 
-print("\n W O R D L E")
 print("Svaret har " + str(len(ans)) + " bogstaver")
 
 while True:
     guess = input("Gæt nummer: " + str(guess_no) + ": ").lower()
-    while len(guess) != len(ans):
-        print("incorect length")
+    while len(guess) != len(ans) or guess not in linjer:
+        print("incorect length or word not recognised")
         guess = input("Gæt nummer: " + str(guess_no) + ": ").lower()
     guess_no += 1
 
